@@ -1,0 +1,75 @@
+% Temporary resume variant emphasizing compiler engineering and software security.
+\def\lang{eng}
+\input{header}
+\newcommand{\paperlink}[2]{\href{#1}{\color{linkblue}\underline{#2}}}
+
+% Give this shorter version more room without changing the shared resume class.
+\renewenvironment{rSubsection}[4]{
+    {\bf #1} \hfill {#2}
+    \ifthenelse{\equal{#3}{}}{}{\vspace{-0.1em}\\ {\em #3} \hfill {\em #4}}
+    \begin{list}{$\cdot$}{\leftmargin=0em \itemsep=-0.9em \vspace{-1.0em}}
+}{
+    \end{list}
+    \vspace{-0.55em}
+}
+\renewenvironment{rItem}[4]{
+    {\textbf{#1}} \hfill {#2}
+    \ifthenelse{\equal{#3}{}}{}{\vspace{-0.05em}\\ {#3} \hfill {#4}}
+    \vspace{0em}\\
+}{}
+
+\begin{document}
+
+\begin{rSection}{Education}
+    \renewcommand{\timeInterval}{\DTMdisplaydate{2019}{9}{27}{-1} - \DTMdisplaydate{2024}{6}{14}{-1}}
+    \begin{rSubsection}{UC Davis}{\timeInterval}{Ph.D. in Computer Science}{Davis, CA}
+        \item Advisor: \slink{https://www.cs.ucdavis.edu/~hchen/}{Hao Chen}; Thesis: \textbf{\slink{https://escholarship.org/content/qt2552c1n9/qt2552c1n9_noSplash_f77b97b0890032d2c577c56481a2fa6c.pdf}{Greybox Fuzzing and Its Applications}}.
+        \item Research interests: software engineering and compiler validation.
+    \end{rSubsection}
+    \renewcommand{\timeInterval}{\DTMdisplaydate{2015}{9}{1}{-1} - \DTMdisplaydate{2019}{6}{26}{-1}}
+    \begin{rSubsection}{ShanghaiTech University}{\timeInterval}{B.E. Computer Science and Technology}{Shanghai, China}
+        \item GPA 3.79/4 (ranked 5/124); Excellent Undergraduate of Shanghai (2019); Scholarship of Shanghai (2016).
+    \end{rSubsection}
+\end{rSection}
+
+\begin{rSection}{Experience}
+    \renewcommand{\timeInterval}{\DTMdisplaydate{2024}{7}{22}{-1} - Current}
+    \begin{rSubsection}{Meta Platforms, Inc.}{\timeInterval}{Research Scientist (Promoted to IC5 in Jul 2026)}{Menlo Park, CA}
+        \item[] \hspace{0.6em}\textbf{IC5}
+        \item Owned core engineering work in Meta's compiler optimization pod and Swift language foundation pod.
+        \item Built IRPGO pipelines to conditionally optimize the apps' \textbf{binary size (-4\%) and startup time (-2\%)}.
+        \item Bridged internal engineers with upstream maintainers on feature adoption (e.g., \textbf{Swift 6.3 refactoring}) and standardization (e.g., \textbf{\slink{https://discourse.llvm.org/t/rfc-objcdirect-move-nil-check-to-a-thunk-function/84865}{\texttt{objc\_direct} ABI}} and \textbf{\slink{https://forums.swift.org/t/pitch-2-objcdirect-direct-dispatch-for-objective-c-exposed-methods/89708}{\texttt{@objcDirect} attribute in Swift}}).
+        \item[] \hspace{0.6em}\textbf{IC4}
+        \item Maintained Meta's iOS app toolchain through contributions to \slink{https://github.com/llvm/llvm-project/pulls?q=is\%3Apr+author\%3ADataCorrupted}{LLVM / Clang} and \slink{https://github.com/swiftlang/swift/pulls?q=is\%3Apr+author\%3ADataCorrupted}{Swift}.
+        \item Tuned Swift's generic specializer to balance code-size and performance optimizations.
+        \item Built an automated system to detect compiler failures in staging builds and propose build-level mitigations and compiler-level fixes, \textbf{reducing on-call's 1+ hour workflow to minutes of code review}.
+    \end{rSubsection}
+
+    \renewcommand{\timeInterval}{Jul--Dec 2023; Jun--Dec 2022}
+    \begin{rSubsection}{Advanced Micro Devices, Inc. (AMD)}{\timeInterval}{Research Intern}{San Jose, CA}
+        \item[] \hspace{0.6em}\textbf{2023 internship}
+        \item Developed an accelerator compiler instruction scheduler; preliminary results cut generated cycles by about 5\%.
+        \item Automated weekly compiler fuzzing and worked with DevOps to deploy the fuzzer.
+        \item[] \hspace{0.6em}\textbf{2022 internship}
+        \item Tested the LLVM code-generation backend for a specialized accelerator processor.
+        \item Implemented and open-sourced \slink{https://github.com/SecurityLab-UCD/IRFuzzer}{IRFuzzer} in approximately 2,000 lines of C++.
+        \item Found 40+ missing features and \textbf{74 confirmed LLVM bugs (50+ fixed)}; \slink{https://github.com/DataCorrupted/LLVM-fuzzing-trophies}{tracker} / \slink{https://youtu.be/LfpmUxIuKgo}{LLVM talk}.
+    \end{rSubsection}
+
+\end{rSection}
+
+\renewcommand{\timeInterval}{}
+% Topic summaries retain each paper while avoiding language-model terms in its official title.
+\begin{rSection}{Selected publications}
+    \small
+    \rItem{\paperlink{https://doi.org/10.1145/3793654.3793756}{Llamafuzz: Enhanced Greybox Fuzzing}}{}{\textit{International Conference on Automation of Software Test (AST)}}{2026}
+    \rItem{\paperlink{https://doi.org/10.1109/raie66699.2025.00013}{Security of AI Agents}}{}{\textit{International Workshop on Responsible AI Engineering (RAIE)}}{2025}
+    \rItem{\paperlink{https://doi.org/10.1109/icse55347.2025.00130}{IRFuzzer: Specialized Fuzzing for LLVM Backend Code Generation}}{}{\textit{International Conference on Software Engineering (ICSE)}}{2025}
+    \rItem{\paperlink{https://doi.org/10.18653/v1/2024.emnlp-industry.21}{Code Representations from Program Executions}}{}{\textit{Conference on Empirical Methods in Natural Language Processing (EMNLP)}}{2024}
+    \rItem{\paperlink{https://doi.org/10.1145/3650212.3680342}{UniTSyn: A Large-Scale Dataset for Program Testing}}{}{\textit{International Symposium on Software Testing and Analysis (ISSTA)}}{2024}
+    \rItem{\paperlink{https://doi.org/10.18653/v1/2023.findings-acl.678}{Understanding Programs by Exploiting Fuzzing Test Cases}}{}{\textit{Association for Computational Linguistics (ACL)}}{2023}
+    \rItem{\paperlink{https://doi.org/10.1109/qrs57517.2022.00069}{Valkyrie: Improving Fuzzing Performance Through Deterministic Techniques}}{\textbf{\textit{(Best paper award)}}}{\textit{Software Quality, Reliability, and Security (QRS)}}{2022}
+    \rItem{\paperlink{https://doi.org/10.1007/978-3-030-63086-7_20}{IntEgrity: Finding Integer Errors by Targeted Fuzzing}}{}{\textit{Security and Privacy in Communication Networks (SecureComm)}}{2020}
+\end{rSection}
+
+\end{document}
