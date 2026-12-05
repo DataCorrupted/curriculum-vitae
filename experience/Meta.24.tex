@@ -1,0 +1,14 @@
+\renewcommand{\timeInterval}{\DTMdisplaydate{2024}{7}{22}{-1} - Current}
+
+\ifx\lang\eng
+    \begin{rSubsection}{Meta Platforms, Inc.}{\timeInterval}{Research Scientist}{Menlo Park, CA}
+        \item Focused on mobile toolchain optimization on Meta's Family of Apps on iOS platform.
+        \item Contributed to \slink{https://github.com/llvm/llvm-project/pulls?q=is\%3Apr+author\%3ADataCorrupted}{LLVM / Clang} and \slink{https://github.com/swiftlang/swift/pulls?q=is\%3Apr+author\%3ADataCorrupted}{Swift} to maintain the toolchain's health.
+        \item Built IRPGO pipelines to conditionally optimize the apps' \textbf{binary size (-4\%) and startup time (-2\%)}.
+        \item Built an AI Agent to detect compiler failures in staging builds and propose both level mitigations and compiler level fixes, \textbf{reducing oncall's 1+ hour workflow down to minutes of code review}.
+        \item Bridged internal engineers with upstream maintainers on feature adoption (e.g. \textbf{AI-driven Swift 6.3 refactoring}) and standardization (e.g., \textbf{\slink{https://discourse.llvm.org/t/rfc-objcdirect-move-nil-check-to-a-thunk-function/84865}{\texttt{objc\_direct} ABI}} and \textbf{\slink{https://forums.swift.org/t/pitch-2-objcdirect-direct-dispatch-for-objective-c-exposed-methods/89708}{\texttt{@objcDirect} attribute in Swift}}).
+    \end{rSubsection}
+\else
+\fi
+
+\renewcommand{\timeInterval}{}
